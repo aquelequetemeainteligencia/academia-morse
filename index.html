@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia Morse — Aprenda, Pense e Decifre Código Morse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho e Painel Global de Áudio/Sinal -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="signal-lamp" id="global-lamp" aria-hidden="true" title="Lâmpada de sinal"></div>
+        <div>
+          <h1>Academia Morse</h1>
+          <p class="subtitle">História, raciocínio lógico e laboratório interativo de transmissão</p>
+        </div>
+      </div>
+
+      <div class="audio-controls" aria-label="Configurações globais de transmissão">
+        <label class="control-pill" title="Velocidade dos caracteres (palavras por minuto)">
+          <span>Velocidade</span>
+          <input type="range" id="global-wpm" min="5" max="30" value="15" />
+          <strong id="global-wpm-val">15 WPM</strong>
+        </label>
+
+        <label class="control-pill" title="Frequência sonora do oscilador (Hz)">
+          <span>Tom</span>
+          <input type="range" id="global-freq" min="350" max="950" step="25" value="625" />
+          <strong id="global-freq-val">625 Hz</strong>
+        </label>
+
+        <button class="btn btn-ghost btn-sm" id="global-mute-btn" type="button" aria-pressed="false" title="Ligar ou silenciar o som">
+          🔊 Som Ativo
+        </button>
+      </div>
+    </header>
+
+    <!-- Navegação Principal por Abas -->
+    <nav class="tab-nav" role="tablist" aria-label="Seções do curso">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="history" id="tab-btn-history">
+        <span class="tab-num">01</span>
+        <span>História</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="start" id="tab-btn-start">
+        <span class="tab-num">02</span>
+        <span>Como Iniciar</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="logic" id="tab-btn-logic">
+        <span class="tab-num">03</span>
+        <span>Raciocínio da Escrita</span>
+      </button>
+      <button class="tab-btn tab-btn-highlight" role="tab" aria-selected="false" data-tab="studio" id="tab-btn-studio">
+        <span class="tab-num">04</span>
+        <span>Escrever &amp; Decifrar</span>
+      </button>
+    </nav>
+
+    <!-- Conteúdo das Abas -->
+    <main class="main-content">
+      <!-- ABA 1: HISTÓRIA -->
+      <section class="tab-panel active" id="panel-history" role="tabpanel" aria-labelledby="tab-btn-history">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="badge">Do Telégrafo ao Rádio Digital</span>
+            <h2>Como pontos e traços encurtaram o mundo</h2>
+            <p>
+              Antes da internet e do telefone, enviar uma mensagem entre cidades levava dias ou semanas a cavalo ou navio.
+              Na década de 1830, <strong>Samuel Morse</strong> e seu parceiro <strong>Alfred Vail</strong> transformaram pulsos elétricos em linguagem humana — criando a primeira forma de comunicação binária da era moderna.
+            </p>
+          </div>
+          <div class="hero-demo card-inset">
+            <div class="demo-label">Transmissão Histórica (24 de Maio de 1844)</div>
+            <p class="quote-morse" id="historic-quote-morse"></p>
+            <p class="quote-text">"WHAT HATH GOD WROUGHT" <span class="muted">(O que Deus fez)</span></p>
+            <div class="demo-actions">
+              <button class="btn btn-primary btn-sm" id="play-historic-btn" type="button">▶ Ouvir 1ª Mensagem</button>
+              <button class="btn btn-secondary btn-sm" id="play-sos-btn" type="button">▶ Ouvir SOS (... --- ...)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Linha do Tempo Interativa</h3>
+          <p>Clique em qualquer marco para explorar detalhes e ouvir o código ligado àquela época.</p>
+        </div>
+        <div class="timeline-grid" id="history-timeline"></div>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <h4>Morse Americano vs. Morse Internacional</h4>
+            <p>
+              Pouca gente sabe, mas o código original de Samuel Morse (1844) usava <strong>espaços internos diferentes</strong> e traços de tamanhos variados (como o <code>L</code> longo), o que causava erros em cabos submarinos longos.
+            </p>
+            <p>
+              Em 1848, o alemão <strong>Friedrich Clemens Gerke</strong> simplificou tudo para apenas dois símbolos — ponto curto e traço de tamanho fixo — criando a base do <strong>Código Morse Internacional (ITU)</strong> usado até hoje no mundo inteiro.
+            </p>
+          </article>
+
+          <article class="card">
+            <h4>Por que o SOS é "... --- ..." ?</h4>
+            <p>
+              SOS não significa "Save Our Souls" nem "Save Our Ship"! A sigla foi escolhida em 1906 na Conferência de Berlim por um motivo puramente prático: a sequência <code>... --- ...</code> enviada <strong>sem pausas entre as letras</strong> forma um ritmo inconfundível, impossível de confundir mesmo sob estática pesada no oceano.
+            </p>
+            <p>
+              O Titanic usou tanto o antigo sinal britânico <code>CQD</code> quanto o novo <code>SOS</code> na noite de 15 de abril de 1912, consagrando o SOS como padrão mundial.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABA 2: COMO INICIAR -->
+      <section class="tab-panel" id="panel-start" role="tabpanel" aria-labelledby="tab-btn-start">
+        <div class="section-header">
+          <h2>Como Começar do Zero (Sem Vícios)</h2>
+          <p>O maior erro de iniciantes é tentar decorar uma tabela visual de pontos e traços. Aprenda do jeito certo desde o primeiro minuto.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card step-card">
+            <div class="step-badge">Passo 1</div>
+            <h4>Ouça ritmos, não conte bolinhas</h4>
+            <p>
+              Em vez de pensar <em>"ponto, traço, ponto"</em>, pense na melodia: <code>di-dá-di</code> (<strong>R</strong>).
+              Seu cérebro processa padrões sonoros muito mais rápido que contagem visual. Use sempre <strong>di</strong> para ponto e <strong>dá</strong> para traço.
+            </p>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-badge">Passo 2</div>
+            <h4>Comece pequeno: Método Koch</h4>
+            <p>
+              Não tente decorar as 26 letras de uma vez. Comece apenas com <strong>2 letras contrastantes</strong> — tradicionalmente <code>K (-.-)</code> e <code>M (--)</code>, ou <code>E (.)</code> e <code>T (-)</code>. Só adicione a próxima letra quando acertar 90% das atuais.
+            </p>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-badge">Passo 3</div>
+            <h4>Velocidade Farnsworth</h4>
+            <p>
+              Toque cada letra em velocidade realista (15 a 20 WPM) para não dar tempo de "contar", mas deixe <strong>pausas maiores entre letras</strong> para seu cérebro respirar e reconhecer o som inteiro como uma única unidade.
+            </p>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-badge">Passo 4</div>
+            <h4>Pratique 10 minutos por dia</h4>
+            <p>
+              Consistência vence maratonas. 10 minutos diários ouvindo e batendo ritmo na aba <strong>Escrever &amp; Decifrar</strong> criam reflexo automático em poucas semanas.
+            </p>
+          </article>
+        </div>
+
+        <!-- Mini Treinador Guiado de Primeiras Letras -->
+        <div class="card starter-lab">
+          <div class="starter-lab-header">
+            <div>
+              <h3>Primeiros Passos Práticos (Grupo Inicial)</h3>
+              <p>Clique nos botões para memorizar o som e a cadência das 6 letras mais fundamentais antes de ir para a tabela completa.</p>
+            </div>
+            <div class="starter-group-tabs" id="starter-group-tabs">
+              <button class="chip active" data-group="et" type="button">Nível 1: E, T, I, A, N, M</button>
+              <button class="chip" data-group="koch" type="button">Koch: K, M, R, S, U, A</button>
+              <button class="chip" data-group="sos" type="button">Emergência: S, O, C, Q, D</button>
+            </div>
+          </div>
+          <div class="starter-cards" id="starter-cards"></div>
+        </div>
+
+        <!-- Tabela Interativa Completa -->
+        <div class="card">
+          <div class="table-toolbar">
+            <div>
+              <h3>Alfabeto &amp; Símbolos Clicáveis</h3>
+              <p>Clique em qualquer cartão para ouvir o som e ver o ritmo fonético.</p>
+            </div>
+            <div class="filter-pills" id="dict-filters">
+              <button class="chip active" data-filter="all" type="button">Todos</button>
+              <button class="chip" data-filter="letters" type="button">Letras (A–Z)</button>
+              <button class="chip" data-filter="numbers" type="button">Números (0–9)</button>
+              <button class="chip" data-filter="punctuation" type="button">Pontuação</button>
+            </div>
+          </div>
+          <div class="morse-grid" id="morse-reference-grid"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3: RACIOCÍNIO DA ESCRITA -->
+      <section class="tab-panel" id="panel-logic" role="tabpanel" aria-labelledby="tab-btn-logic">
+        <div class="section-header">
+          <h2>O Raciocínio Por Trás da Escrita em Morse</h2>
+          <p>O Código Morse não foi inventado de forma aleatória. Ele segue três princípios brilhantes: <strong>economia de frequência</strong>, <strong>matemática de proporções</strong> e <strong>árvore de decisão binária</strong>.</p>
+        </div>
+
+        <!-- Pilar 1: Economia / Frequência -->
+        <article class="card logic-section">
+          <div class="logic-title-row">
+            <span class="logic-pill">Princípio 1</span>
+            <h3>Frequência das Letras (Compressão Humana)</h3>
+          </div>
+          <p>
+            Samuel Morse e Alfred Vail visitaram uma gráfica de jornal e contaram quantos tipos metálicos de cada letra existiam nas caixas do tipógrafo.
+            As letras mais comuns receberam os sinais mais curtos; as mais raras, os mais longos. É o mesmo princípio de compressão de dados (como código de Huffman) inventado 100 anos antes da computação!
+          </p>
+
+          <div class="efficiency-lab">
+            <div class="efficiency-input-row">
+              <label for="efficiency-word-input">Teste uma palavra e veja seu custo em unidades de tempo:</label>
+              <div class="input-inline">
+                <input type="text" id="efficiency-word-input" value="MORSE" maxlength="16" placeholder="Digite uma palavra..." />
+                <button class="btn btn-primary btn-sm" id="play-xray-btn" type="button">▶ Tocar &amp; Animar</button>
+              </div>
+            </div>
+            <div class="efficiency-metrics" id="efficiency-metrics"></div>
+          </div>
+        </article>
+
+        <!-- Pilar 2: Proporções de Tempo (Raio-X) -->
+        <article class="card logic-section">
+          <div class="logic-title-row">
+            <span class="logic-pill">Princípio 2</span>
+            <h3>A Regra de Ouro do Tempo: 1 : 3 : 1 : 3 : 7</h3>
+          </div>
+          <p>
+            Em Morse, o tempo é relativo à velocidade escolhida. Tudo deriva de uma única medida base chamada <strong>1 unidade (1u = duração de um ponto)</strong>. Sem respeitar essas pausas, <code>.-</code> (<strong>A</strong>) vira <code>. -</code> (<strong>E T</strong>)!
+          </p>
+
+          <div class="timing-rules-grid">
+            <div class="timing-rule"><span class="unit-badge u1">1u</span><strong>Ponto (dit)</strong><small>Pulso curto</small></div>
+            <div class="timing-rule"><span class="unit-badge u3">3u</span><strong>Traço (dah)</strong><small>3× mais longo que o ponto</small></div>
+            <div class="timing-rule"><span class="unit-badge u1-gap">1u</span><strong>Entre sinais</strong><small>Silêncio dentro da mesma letra</small></div>
+            <div class="timing-rule"><span class="unit-badge u3-gap">3u</span><strong>Entre letras</strong><small>Silêncio para fechar a letra</small></div>
+            <div class="timing-rule"><span class="unit-badge u7-gap">7u</span><strong>Entre palavras</strong><small>Pausa longa (representada por /)</small></div>
+          </div>
+
+          <div class="xray-container">
+            <div class="xray-header">
+              <span>Raio-X Temporal da Palavra: <strong id="xray-word-label">MORSE</strong></span>
+              <span class="muted" id="xray-legend-note">Passe o mouse ou clique em "Tocar &amp; Animar" acima</span>
+            </div>
+            <div class="xray-timeline" id="xray-timeline"></div>
+          </div>
+        </article>
+
+        <!-- Pilar 3: Árvore Binária -->
+        <article class="card logic-section">
+          <div class="logic-title-row">
+            <span class="logic-pill">Princípio 3</span>
+            <h3>A Árvore Binária de Decisão (Como Decodificar Pensando)</h3>
+          </div>
+          <p>
+            Quando você ouve um sinal, não precisa buscar na memória entre 26 letras soltas. Basta caminhar na árvore binária:
+            <strong>ouviu Ponto (·)? Vá para a esquerda (azul)</strong>. <strong>Ouviu Traço (—)? Vá para a direita (âmbar)</strong>. Quando vier uma pausa de 3u, você para onde chegou!
+          </p>
+
+          <div class="tree-controls">
+            <div class="tree-stepper">
+              <span class="muted">Simulador de Caminho:</span>
+              <button class="btn btn-dit btn-sm" id="tree-step-dit" type="button">+ Ponto (·) Esquerda</button>
+              <button class="btn btn-dah btn-sm" id="tree-step-dah" type="button">+ Traço (—) Direita</button>
+              <button class="btn btn-ghost btn-sm" id="tree-step-back" type="button">⌫ Voltar</button>
+              <button class="btn btn-ghost btn-sm" id="tree-step-reset" type="button">↺ Reiniciar</button>
+            </div>
+            <div class="tree-readout" id="tree-readout">
+              Caminho: <code id="tree-path-code">Início</code> → Letra atual: <strong id="tree-current-char">—</strong>
+            </div>
+          </div>
+
+          <div class="binary-tree-scroll">
+            <div class="binary-tree" id="binary-tree-container"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 4: ESTÚDIO & DECIFRADOR -->
+      <section class="tab-panel" id="panel-studio" role="tabpanel" aria-labelledby="tab-btn-studio">
+        <div class="studio-header">
+          <div>
+            <h2>Estúdio de Escrita &amp; Decodificação</h2>
+            <p>Escreva em texto ou batendo no manipulador telegráfico, ou teste sua capacidade de entender mensagens em Morse.</p>
+          </div>
+          <div class="studio-mode-switch" role="tablist" aria-label="Modos do estúdio">
+            <button class="mode-btn active" data-studio-mode="write" type="button">✍️ Escrever &amp; Traduzir</button>
+            <button class="mode-btn" data-studio-mode="decode" type="button">🔍 Tentar Entender (Decifrar)</button>
+            <button class="mode-btn" data-studio-mode="dictate" type="button">⚡ Desafio: Escrever na Chave</button>
+          </div>
+        </div>
+
+        <!-- SUBMODO 1: ESCREVER & TRADUZIR -->
+        <div class="studio-view active" id="studio-view-write">
+          <div class="translator-grid">
+            <div class="card editor-card">
+              <div class="card-bar">
+                <label for="plain-text-input"><strong>Texto Normal (Português)</strong></label>
+                <div class="bar-actions">
+                  <button class="btn btn-ghost btn-xs" id="clear-text-btn" type="button">Limpar</button>
+                </div>
+              </div>
+              <textarea id="plain-text-input" rows="4" placeholder="Digite aqui qualquer mensagem... Ex: Ola mundo, tudo bem?">OLA MUNDO</textarea>
+              <p class="helper-note" id="accent-note">Acentos são convertidos automaticamente para o padrão internacional (ex: Á → A, Ç → C).</p>
+            </div>
+
+            <div class="card editor-card">
+              <div class="card-bar">
+                <label for="morse-code-input"><strong>Código Morse</strong> <span class="muted">(. e -, espaço = letra, / = palavra)</span></label>
+                <div class="bar-actions">
+                  <button class="btn btn-ghost btn-xs" id="copy-morse-btn" type="button">Copiar</button>
+                  <button class="btn btn-ghost btn-xs" id="clear-morse-btn" type="button">Limpar</button>
+                </div>
+              </div>
+              <textarea id="morse-code-input" class="mono-textarea" rows="4" placeholder="Digite ou use o manipulador abaixo... Ex: --- .-.. .- / -- ..- -. -.. ---">--- .-.. .- / -- ..- -. -.. ---</textarea>
+              <div class="playback-bar">
+                <button class="btn btn-primary btn-sm" id="studio-play-btn" type="button">▶ Transmitir Áudio + Luz</button>
+                <button class="btn btn-secondary btn-sm" id="studio-stop-btn" type="button" disabled>⏹ Parar</button>
+                <span class="playback-status" id="studio-playback-status">Pronto para transmitir</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visualizador de Sinal em Tempo Real -->
+          <div class="card live-signal-card">
+            <div class="live-signal-left">
+              <div class="big-lamp" id="studio-lamp">
+                <span>SINAL</span>
+              </div>
+              <div class="live-breakdown">
+                <span class="muted">Tradução token a token:</span>
+                <div class="token-strip" id="studio-token-strip"></div>
+              </div>
+            </div>
+            <canvas id="oscilloscope-canvas" width="320" height="72" aria-label="Visualizador de onda do sinal Morse"></canvas>
+          </div>
+
+          <!-- Manipulador Telegráfico Interativo -->
+          <div class="card keyer-card">
+            <div class="keyer-header">
+              <div>
+                <h3>Manipulador Telegráfico (Chave Morse)</h3>
+                <p>Pressione e segure o botão ou use a tecla <kbd>Espaço</kbd> do teclado. Toque rápido = <code>·</code> | Toque longo = <code>—</code>. Pausar fecha a letra automaticamente!</p>
+              </div>
+              <label class="toggle-inline">
+                <input type="checkbox" id="keyer-auto-space" checked />
+                <span>Separar letras/palavras pela pausa</span>
+              </label>
+            </div>
+
+            <div class="keyer-stage">
+              <button class="telegraph-key" id="telegraph-key-btn" type="button">
+                <span class="key-cap">SEGURE PARA TRANSMITIR</span>
+                <span class="key-sub">Clique / Toque ou tecla [ESPAÇO]</span>
+              </button>
+
+              <div class="keyer-direct-buttons">
+                <span class="muted">Ou insira diretamente:</span>
+                <div class="direct-row">
+                  <button class="btn btn-dit" id="keyer-insert-dit" type="button">· Ponto (Tecla . ou J)</button>
+                  <button class="btn btn-dah" id="keyer-insert-dah" type="button">— Traço (Tecla - ou K)</button>
+                </div>
+                <div class="direct-row">
+                  <button class="btn btn-secondary btn-sm" id="keyer-next-letter" type="button">Espaço (Nova Letra)</button>
+                  <button class="btn btn-secondary btn-sm" id="keyer-next-word" type="button">/ (Nova Palavra)</button>
+                  <button class="btn btn-ghost btn-sm" id="keyer-backspace" type="button">⌫ Apagar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="keyer-live-buffer">
+              <div>
+                <span class="muted">Letra em formação:</span>
+                <code class="buffer-code" id="keyer-current-symbols">—</code>
+                <span class="buffer-guess" id="keyer-live-guess"></span>
+              </div>
+              <div class="pause-meter-wrap">
+                <span class="muted" id="keyer-pause-label">Ritmo da pausa</span>
+                <div class="pause-meter"><div class="pause-meter-fill" id="keyer-pause-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMODO 2: TENTAR ENTENDER (DECIFRAR) -->
+        <div class="studio-view" id="studio-view-decode">
+          <div class="decode-layout">
+            <div class="card decode-controls-card">
+              <div class="decode-top-bar">
+                <div class="decode-settings">
+                  <label>
+                    <span>Dificuldade:</span>
+                    <select id="decode-difficulty">
+                      <option value="level1">Iniciante (E, T, I, A, N, M)</option>
+                      <option value="level2" selected>Básico (Palavras Curtas)</option>
+                      <option value="level3">Intermediário (Alfabeto + Números)</option>
+                      <option value="level4">Avançado (Frases &amp; Códigos)</option>
+                      <option value="custom">Mensagem Misteriosa (Colar Morse)</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    <span>Modo de percepção:</span>
+                    <select id="decode-sense-mode">
+                      <option value="both" selected>Ver Morse + Ouvir Som</option>
+                      <option value="audio">Apenas Som &amp; Luz (Modo Rádio)</option>
+                      <option value="visual">Apenas Texto Morse (Leitura)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="score-strip">
+                  <div class="score-box"><span>Acertos</span><strong id="score-correct">0</strong></div>
+                  <div class="score-box"><span>Sequência</span><strong id="score-streak">0</strong></div>
+                  <div class="score-box"><span>Precisão</span><strong id="score-accuracy">—</strong></div>
+                </div>
+              </div>
+
+              <!-- Área para colar morse misterioso quando difficulty === 'custom' -->
+              <div class="custom-morse-box hidden" id="custom-morse-box">
+                <label for="custom-morse-paste">Cole aqui um código Morse que você quer tentar decifrar (sem ver a resposta antes):</label>
+                <div class="input-inline">
+                  <input type="text" id="custom-morse-paste" class="mono-input" placeholder="Ex: .--. .- --.." />
+                  <button class="btn btn-primary btn-sm" id="load-custom-morse-btn" type="button">Carregar Desafio</button>
+                </div>
+              </div>
+
+              <!-- Visor do Desafio -->
+              <div class="challenge-stage">
+                <div class="challenge-signal-row">
+                  <div class="signal-lamp big" id="decode-lamp" aria-hidden="true"></div>
+                  <div class="challenge-morse-display" id="decode-morse-display">--- .-.. .-</div>
+                </div>
+
+                <div class="challenge-actions">
+                  <button class="btn btn-primary" id="decode-play-btn" type="button">▶ Ouvir Transmissão</button>
+                  <button class="btn btn-secondary" id="decode-hint-btn" type="button">💡 Dica</button>
+                  <button class="btn btn-ghost" id="decode-new-btn" type="button">↻ Novo Desafio</button>
+                </div>
+
+                <p class="hint-banner hidden" id="decode-hint-text"></p>
+              </div>
+
+              <!-- Resposta do Usuário -->
+              <form class="decode-answer-form" id="decode-answer-form">
+                <label for="decode-answer-input">O que está sendo transmitido em Morse?</label>
+                <div class="answer-input-row">
+                  <input type="text" id="decode-answer-input" autocomplete="off" placeholder="Digite sua tradução aqui..." />
+                  <button class="btn btn-primary" type="submit">Verificar</button>
+                  <button class="btn btn-ghost" id="decode-reveal-btn" type="button">Revelar</button>
+                </div>
+              </form>
+
+              <div class="decode-feedback hidden" id="decode-feedback"></div>
+            </div>
+
+            <!-- Painel lateral de ajuda rápida na decodificação -->
+            <aside class="card decode-cheat-card">
+              <div class="cheat-header">
+                <h4>Guia Rápido de Decodificação</h4>
+                <button class="btn btn-ghost btn-xs" id="toggle-cheat-btn" type="button">Ocultar</button>
+              </div>
+              <p class="muted">Dica: conte os blocos separados por espaço. Cada bloco vira uma letra. Barras <code>/</code> separam palavras.</p>
+              <div class="cheat-mini-grid" id="decode-cheat-grid"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- SUBMODO 3: DESAFIO DE ESCRITA NA CHAVE -->
+        <div class="studio-view" id="studio-view-dictate">
+          <div class="card dictate-card">
+            <div class="dictate-header">
+              <div>
+                <h3>Desafio: Escreva Esta Mensagem em Morse</h3>
+                <p>Use os botões <code>·</code> e <code>—</code> ou as teclas <kbd>.</kbd> / <kbd>-</kbd> e <kbd>Espaço</kbd> para montar o código da palavra alvo.</p>
+              </div>
+              <div class="score-strip">
+                <div class="score-box"><span>Completos</span><strong id="dictate-score">0</strong></div>
+              </div>
+            </div>
+
+            <div class="dictate-target-box">
+              <span class="muted">Palavra / Letra Alvo:</span>
+              <div class="dictate-target-chars" id="dictate-target-chars"></div>
+            </div>
+
+            <div class="dictate-input-area">
+              <div class="dictate-current-morse">
+                <span class="muted">Seu código para a letra atual (<strong id="dictate-active-char">?</strong>):</span>
+                <div class="dictate-code-display" id="dictate-code-display">—</div>
+              </div>
+
+              <div class="dictate-controls">
+                <button class="btn btn-dit" id="dictate-dit-btn" type="button">· Ponto</button>
+                <button class="btn btn-dah" id="dictate-dah-btn" type="button">— Traço</button>
+                <button class="btn btn-secondary" id="dictate-submit-char-btn" type="button">Confirmar Letra (Enter)</button>
+                <button class="btn btn-ghost" id="dictate-clear-char-btn" type="button">Limpar Letra</button>
+                <button class="btn btn-ghost" id="dictate-hear-btn" type="button">🔊 Ouvir Alvo</button>
+                <button class="btn btn-ghost" id="dictate-skip-btn" type="button">Pular →</button>
+              </div>
+
+              <div class="dictate-feedback" id="dictate-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/morse-data.js" defer></script>
+  <script src="js/morse-audio.js" defer></script>
+  <script src="js/tabs-learn.js" defer></script>
+  <script src="js/tab-studio.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
